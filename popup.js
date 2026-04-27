@@ -5,7 +5,8 @@ const controls = [
     { id: 'fontSize', type: 'range', valueDisplay: 'fontSizeValue', unit: 'px' },
     { id: 'kaitiMode', type: 'checkbox' },
     { id: 'magnifierEnabled', type: 'checkbox' },
-    { id: 'eyeCareMode', type: 'checkbox' }
+    { id: 'eyeCareMode', type: 'checkbox' },
+    { id: 'showFloatingBtn', type: 'checkbox' }
 ];
 
 // 初始化加载配置

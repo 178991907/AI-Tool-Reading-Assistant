@@ -5,7 +5,8 @@ let config = {
     fontSize: 32,
     kaitiMode: true,
     eyeCareMode: false,
-    magnifierEnabled: true
+    magnifierEnabled: true,
+    showFloatingBtn: true
 };
 
 // --- 护眼模式动态样式注入 ---
@@ -25,10 +26,17 @@ const EYE_CARE_CSS = `
     --md-sys-color-surface: #f4f7ed !important;
     --gem-sys-color--surface: #f4f7ed !important;
     --gem-sys-color--background: #f4f7ed !important;
+    --gem-sys-color--surface-container: #f4f7ed !important;
+    --gem-sys-color--surface-container-low: #f4f7ed !important;
+    --gem-sys-color--surface-container-lowest: #f4f7ed !important;
+    --gem-sys-color--surface-container-high: #e6eae0 !important;
+    --gem-sys-color--surface-container-highest: #e6eae0 !important;
+    --gem-sys-color--on-surface: #1a1a1a !important;
+    --gem-sys-color--on-surface-variant: #333 !important;
 }
 
 /* 仅对页面骨架和聊天流容器强制背景，绝对不能对所有 div 设置背景 */
-body, main, aside, article, header, footer, 
+body, main, aside, article, header, footer, nav, [role="navigation"], [class*="sidebar"], [class*="side-nav"],
 [class*="chat-stream"], [class*="Conversation"], [class*="message-list"],
 [class*="bottom-wrapper"], [class*="input-area"], fieldset {
     background-color: #f4f7ed !important;
@@ -36,9 +44,18 @@ body, main, aside, article, header, footer,
 
 /* 精准覆盖文本元素的颜色，避免使用通配符 * 破坏 SVG 或图标 */
 p, span:not([class*="icon"]), li, h1, h2, h3, h4, h5, h6, a, label, 
-td, th, blockquote, strong, em, b, i, code, pre, .message-content, .markdown, .prose {
+td, th, blockquote, strong, em, b, i, code, pre, .message-content, .markdown, .prose,
+[class*="text"], [class*="title"], [class*="label"] {
     color: #1a1a1a !important;
     -webkit-text-fill-color: #1a1a1a !important;
+}
+
+/* 针对侧边栏列表项的特殊处理，防止选中状态颜色冲突 */
+[role="navigation"] li, [class*="sidebar"] li, [role="navigation"] a, [class*="sidebar"] a {
+    background-color: transparent !important;
+}
+[role="navigation"] li:hover, [class*="sidebar"] li:hover, [role="navigation"] a:hover, [class*="sidebar"] a:hover {
+    background-color: #e6eae0 !important;
 }
 
 /* 强制将深色卡片、附件块、按钮、以及【用户输入的气泡】的背景改为浅护眼色，防止"黑底黑字" */
@@ -134,7 +151,7 @@ document.body.appendChild(learningCard);
 
 // --- 逻辑实现 ---
 
-chrome.storage.sync.get(['fontSize', 'kaitiMode', 'eyeCareMode', 'magnifierEnabled', 'enabled'], (data) => {
+chrome.storage.sync.get(['fontSize', 'kaitiMode', 'eyeCareMode', 'magnifierEnabled', 'enabled', 'showFloatingBtn'], (data) => {
     Object.assign(config, data);
     updatePanelUI();
     applyStyles();
@@ -233,9 +250,19 @@ function applyStyles() {
         } else {
             eyeCareStyleEl.textContent = '';
         }
+
+        // 悬浮按钮显示/隐藏
+        if (config.showFloatingBtn) {
+            floatingBtn.style.setProperty('display', 'flex', 'important');
+        } else {
+            floatingBtn.style.setProperty('display', 'none', 'important');
+            controlPanel.classList.remove('show'); // 隐藏按钮时同时也关闭面板
+        }
     } else {
         body.classList.remove('ai-big-font', 'ai-kaiti-mode');
         eyeCareStyleEl.textContent = '';
+        floatingBtn.style.setProperty('display', 'none', 'important');
+        controlPanel.classList.remove('show');
     }
 }
 
