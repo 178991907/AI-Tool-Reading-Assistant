@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 300px;
+            padding: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+            color: #4285f4;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .control-group {
+            margin-bottom: 15px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        input[type="range"] {
+            width: 100%;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #4285f4;
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>🚀 AI 工具阅读助手</h2>
+    
+    <div class="control-group">
+        <div class="control-label">
+            <span>启用插件</span>
+            <label class="switch">
+                <input type="checkbox" id="enabled" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <div class="control-label">
+            <span>字体大小</span>
+            <span id="fontSizeValue">32px</span>
+        </div>
+        <input type="range" id="fontSize" min="20" max="64" value="32">
+    </div>
+
+    <div class="control-group">
+        <div class="control-label">
+            <span>使用楷体 (更适合临摹)</span>
+            <label class="switch">
+                <input type="checkbox" id="kaitiMode" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <div class="control-label">
+            <span>单字放大镜 (悬停汉字)</span>
+            <label class="switch">
+                <input type="checkbox" id="magnifierEnabled" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <div class="control-label">
+            <span>护眼模式背景</span>
+            <label class="switch">
+                <input type="checkbox" id="eyeCareMode">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="hint">设置将自动保存并应用</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

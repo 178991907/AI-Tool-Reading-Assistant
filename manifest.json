@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "AI 工具阅读助手",
+  "version": "1.4",
+  "description": "专为孩子设计的 AI 阅读辅助插件。适配 Gemini, ChatGPT, Claude 等，支持大字体、笔画动画、拼音及悬浮控制。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://*.deepseek.com/*",
+    "https://poe.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://*.deepseek.com/*",
+        "https://poe.com/*"
+      ],
+      "js": [
+        "cnchar.all.min.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icon128.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

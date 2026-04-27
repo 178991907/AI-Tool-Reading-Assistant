@@ -1,0 +1,141 @@
+/* AI 护眼大字版 Pro 核心样式 */
+/* 注意：护眼模式的全局背景/文字覆盖已由 content.js 动态注入，此文件不再负责 */
+
+:root {
+    --ai-primary-color: #4285f4;
+}
+
+/* --- 文字放大 --- */
+.ai-big-font .message-content,
+.ai-big-font .markdown,
+.ai-big-font .prose,
+.ai-big-font [data-testid*="conversation-turn-agent"] [class*="message"],
+.ai-big-font [class*="canvas"] [class*="content"] {
+    font-size: var(--ai-font-size, 32px) !important;
+    line-height: 1.7 !important;
+}
+
+.ai-big-font .message-content p,
+.ai-big-font .markdown p,
+.ai-big-font .prose p,
+.ai-big-font li {
+    font-size: inherit !important;
+}
+
+/* 楷体模式 */
+.ai-kaiti-mode .message-content,
+.ai-kaiti-mode .markdown,
+.ai-kaiti-mode .prose {
+    font-family: "Kaiti", "STKaiti", "楷体", serif !important;
+}
+
+/* --- 学习卡片 --- */
+#ai-learning-card {
+    position: fixed;
+    z-index: 2147483647;
+    background: white !important;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    min-width: 240px;
+    border: 4px solid #eef2f6;
+}
+
+.learning-card-pinyin {
+    font-size: 42px;
+    color: #e91e63 !important;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.learning-card-stroke {
+    width: 200px;
+    height: 200px;
+    border: 2px solid #f0f0f0;
+    background: #fff !important;
+    border-radius: 12px;
+}
+
+.learning-card-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #bbb !important;
+    background: #f5f5f5 !important;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* --- 放大镜 --- */
+#ai-magnifier {
+    position: fixed;
+    z-index: 2147483647;
+    background: white !important;
+    border: 3px solid var(--ai-primary-color);
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 100px;
+    font-family: "Kaiti", "STKaiti", "楷体", serif;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    pointer-events: none;
+    display: none;
+    color: #222 !important;
+    text-align: center;
+    min-width: 140px;
+}
+
+/* --- 悬浮按钮 --- */
+#ai-floating-btn {
+    position: fixed;
+    right: 20px;
+    top: 70%;
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
+    max-width: 50px !important;
+    max-height: 50px !important;
+    background-color: var(--ai-primary-color) !important;
+    border-radius: 50% !important;
+    z-index: 2147483646;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    overflow: hidden !important;
+    cursor: grab;
+}
+
+/* --- 悬浮调节面板 --- */
+#ai-control-panel {
+    position: fixed;
+    right: 80px;
+    top: 70%;
+    background: white !important;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 2147483646;
+    width: 220px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #eee;
+}
+
+#ai-control-panel * {
+    color: #333 !important;
+}
+
+#ai-control-panel.show {
+    display: flex;
+}
