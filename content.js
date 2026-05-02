@@ -344,6 +344,10 @@ function showLearningCard(char, e) {
     learningCard.style.top = `${y}px`;
 
     if (typeof cnchar !== 'undefined') {
+        // 设置笔顺数据源，使用国内访问更稳定的镜像
+        if (typeof cnchar.setResourceBase === 'function') {
+            cnchar.setResourceBase('https://fastly.jsdelivr.net/npm/cnchar-data/');
+        }
         const pinyin = cnchar.spell(char, 'tone');
         const pinyinEl = document.getElementById('ai-pinyin');
         pinyinEl.innerText = pinyin;

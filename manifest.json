@@ -12,7 +12,8 @@
     "https://chat.openai.com/*",
     "https://claude.ai/*",
     "https://*.deepseek.com/*",
-    "https://poe.com/*"
+    "https://poe.com/*",
+    "https://fastly.jsdelivr.net/*"
   ],
   "action": {
     "default_popup": "popup.html",
